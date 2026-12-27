@@ -83,11 +83,26 @@ function useReveal(ref: React.RefObject<HTMLElement | null>) {
   }, []);
 }
 
+/* ── Website chat assistant (Orimon), homepage only. The tenant id is a public bot id, not a secret. ── */
+const ORIMON_TENANT_ID = "267155c2-9e54-45ce-bf46-3b6351ec3865";
+function useOrimonChat() {
+  useEffect(() => {
+    if (document.getElementById("orimon-chat")) return;
+    const s = document.createElement("script");
+    s.id = "orimon-chat";
+    s.src = "https://bot.orimon.ai/deploy/index.js";
+    s.setAttribute("tenantId", ORIMON_TENANT_ID);
+    s.async = true;
+    document.body.appendChild(s);
+  }, []);
+}
+
 export default function Home() {
   const pageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   useCanvasFrames(canvasRef);
   useReveal(pageRef);
+  useOrimonChat();
 
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
